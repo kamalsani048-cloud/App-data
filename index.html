@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kamal Data App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash">
+    <div class="splash-logo">
+      <div class="splash-icon"><i class="fa fa-wifi"></i></div>
+      <h1>Kamal<span>Data</span></h1>
+      <p>Fast · Reliable · Affordable</p>
+    </div>
+    <div class="splash-bar"><div class="splash-progress"></div></div>
+  </div>
+
+  <!-- APP WRAPPER -->
+  <div id="app" class="hidden">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="avatar">SK</div>
+        <div>
+          <p class="greeting">Welcome back 👋</p>
+          <h2 class="username">Sani Kamal</h2>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" onclick="showNotif()" title="Notifications">
+          <i class="fa fa-bell"></i>
+          <span class="badge" id="notifBadge">3</span>
+        </button>
+        <button class="icon-btn" onclick="showHistory()" title="Transaction History">
+          <i class="fa fa-clock-rotate-left"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- WALLET CARD -->
+    <section class="wallet-section">
+      <div class="wallet-card">
+        <div class="wallet-top">
+          <span class="wallet-label">Wallet Balance</span>
+          <button class="eye-btn" onclick="toggleBalance()" id="eyeBtn"><i class="fa fa-eye"></i></button>
+        </div>
+        <div class="wallet-amount" id="walletAmount">₦<span id="balanceDisplay">0.00</span></div>
+        <div class="wallet-meta">
+          <span><i class="fa fa-building-columns"></i> OPay Bank</span>
+          <span><i class="fa fa-user"></i> Sani Kamal</span>
+          <span><i class="fa fa-hashtag"></i> 9133759969</span>
+        </div>
+        <button class="fund-btn" onclick="openFundWallet()">
+          <i class="fa fa-plus-circle"></i> Fund Wallet
+        </button>
+      </div>
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="section">
+      <h3 class="section-title">Quick Actions</h3>
+      <div class="quick-grid">
+        <button class="quick-card" onclick="openTab('data')">
+          <div class="quick-icon blue"><i class="fa fa-wifi"></i></div>
+          <span>Buy Data</span>
+        </button>
+        <button class="quick-card" onclick="openTab('airtime')">
+          <div class="quick-icon green"><i class="fa fa-phone"></i></div>
+          <span>Buy Airtime</span>
+        </button>
+        <button class="quick-card" onclick="openTab('cable')">
+          <div class="quick-icon orange"><i class="fa fa-tv"></i></div>
+          <span>Cable TV</span>
+        </button>
+        <button class="quick-card" onclick="openTab('electricity')">
+          <div class="quick-icon yellow"><i class="fa fa-bolt"></i></div>
+          <span>Electricity</span>
+        </button>
+        <button class="quick-card" onclick="openTab('transfer')">
+          <div class="quick-icon purple"><i class="fa fa-paper-plane"></i></div>
+          <span>Transfer</span>
+        </button>
+        <button class="quick-card" onclick="openTab('voucher')">
+          <div class="quick-icon red"><i class="fa fa-ticket"></i></div>
+          <span>Voucher</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PROMOTIONS BANNER -->
+    <section class="section">
+      <div class="promo-banner">
+        <div class="promo-text">
+          <p class="promo-tag">🔥 Hot Deal</p>
+          <h4>Get 5GB for ₦1,000</h4>
+          <p>MTN Special — Expires tonight</p>
+        </div>
+        <button class="promo-btn" onclick="openTab('data')">Grab It</button>
+      </div>
+    </section>
+
+    <!-- RECENT TRANSACTIONS -->
+    <section class="section">
+      <div class="section-header">
+        <h3 class="section-title">Recent Transactions</h3>
+        <button class="see-all" onclick="showHistory()">See All</button>
+      </div>
+      <div id="recentList" class="recent-list">
+        <div class="empty-state">
+          <i class="fa fa-receipt"></i>
+          <p>No transactions yet</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="scrollToTop()" id="navHome">
+        <i class="fa fa-house"></i><span>Home</span>
+      </button>
+      <button class="nav-item" onclick="openTab('data')" id="navData">
+        <i class="fa fa-wifi"></i><span>Data</span>
+      </button>
+      <button class="nav-item" onclick="openTab('airtime')" id="navAirtime">
+        <i class="fa fa-phone"></i><span>Airtime</span>
+      </button>
+      <button class="nav-item" onclick="showHistory()" id="navHistory">
+        <i class="fa fa-clock-rotate-left"></i><span>History</span>
+      </button>
+      <button class="nav-item" onclick="showProfile()" id="navProfile">
+        <i class="fa fa-user"></i><span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- FUND WALLET MODAL -->
+  <div class="modal-overlay" id="fundModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Fund Wallet</h3>
+        <button class="close-btn" onclick="closeModal('fundModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="bank-card">
+          <div class="bank-logo"><i class="fa fa-building-columns"></i> OPay</div>
+          <div class="bank-info">
+            <div class="bank-row">
+              <span class="bank-label">Account Number</span>
+              <div class="bank-value-row">
+                <span class="bank-value" id="accNum">9133759969</span>
+                <button class="copy-btn" onclick="copyText('9133759969', this)"><i class="fa fa-copy"></i> Copy</button>
+              </div>
+            </div>
+            <div class="bank-row">
+              <span class="bank-label">Account Name</span>
+              <span class="bank-value">Sani Kamal</span>
+            </div>
+            <div class="bank-row">
+              <span class="bank-label">Bank</span>
+              <span class="bank-value">OPay</span>
+            </div>
+          </div>
+          <p class="bank-note"><i class="fa fa-circle-info"></i> Transfer to this account to fund your wallet instantly</p>
+        </div>
+        <div class="or-divider"><span>OR</span></div>
+        <label class="form-label">Enter Amount to Fund</label>
+        <div class="amount-input-wrap">
+          <span class="naira-sign">₦</span>
+          <input type="number" id="fundAmount" class="form-input padded" placeholder="0.00" min="100"/>
+        </div>
+        <div class="quick-amounts">
+          <button onclick="setAmount(500)">₦500</button>
+          <button onclick="setAmount(1000)">₦1,000</button>
+          <button onclick="setAmount(2000)">₦2,000</button>
+          <button onclick="setAmount(5000)">₦5,000</button>
+        </div>
+        <button class="submit-btn" onclick="fundWallet()">
+          <i class="fa fa-wallet"></i> Fund Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUY DATA MODAL -->
+  <div class="modal-overlay" id="dataModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-wifi"></i> Buy Data</h3>
+        <button class="close-btn" onclick="closeModal('dataModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Select Network</label>
+        <div class="network-grid" id="dataNetwork">
+          <button class="network-btn active" onclick="selectNetwork(this, 'MTN')"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/New-mtn-logo.jpg/480px-New-mtn-logo.jpg" onerror="this.style.display='none'" /><span>MTN</span></button>
+          <button class="network-btn" onclick="selectNetwork(this, 'Airtel')"><span>Airtel</span></button>
+          <button class="network-btn" onclick="selectNetwork(this, 'Glo')"><span>Glo</span></button>
+          <button class="network-btn" onclick="selectNetwork(this, '9mobile')"><span>9mobile</span></button>
+        </div>
+        <label class="form-label">Phone Number</label>
+        <input type="tel" id="dataPhone" class="form-input" placeholder="08XXXXXXXXX" maxlength="11"/>
+        <label class="form-label">Select Plan</label>
+        <div class="plan-grid" id="planGrid"></div>
+        <label class="form-label">Selected Plan</label>
+        <input type="text" id="selectedPlan" class="form-input" placeholder="Choose a plan above" readonly/>
+        <button class="submit-btn" onclick="purchaseData()">
+          <i class="fa fa-bolt"></i> Buy Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUY AIRTIME MODAL -->
+  <div class="modal-overlay" id="airtimeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-phone"></i> Buy Airtime</h3>
+        <button class="close-btn" onclick="closeModal('airtimeModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Select Network</label>
+        <div class="network-grid">
+          <button class="network-btn active" onclick="selectNetwork(this, 'MTN')"><span>MTN</span></button>
+          <button class="network-btn" onclick="selectNetwork(this, 'Airtel')"><span>Airtel</span></button>
+          <button class="network-btn" onclick="selectNetwork(this, 'Glo')"><span>Glo</span></button>
+          <button class="network-btn" onclick="selectNetwork(this, '9mobile')"><span>9mobile</span></button>
+        </div>
+        <label class="form-label">Phone Number</label>
+        <input type="tel" id="airtimePhone" class="form-input" placeholder="08XXXXXXXXX" maxlength="11"/>
+        <label class="form-label">Amount (₦)</label>
+        <div class="amount-input-wrap">
+          <span class="naira-sign">₦</span>
+          <input type="number" id="airtimeAmount" class="form-input padded" placeholder="100" min="50" max="50000"/>
+        </div>
+        <div class="quick-amounts">
+          <button onclick="document.getElementById('airtimeAmount').value=100">₦100</button>
+          <button onclick="document.getElementById('airtimeAmount').value=200">₦200</button>
+          <button onclick="document.getElementById('airtimeAmount').value=500">₦500</button>
+          <button onclick="document.getElementById('airtimeAmount').value=1000">₦1,000</button>
+        </div>
+        <button class="submit-btn" onclick="purchaseAirtime()">
+          <i class="fa fa-bolt"></i> Buy Airtime
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABLE TV MODAL -->
+  <div class="modal-overlay" id="cableModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-tv"></i> Cable TV Subscription</h3>
+        <button class="close-btn" onclick="closeModal('cableModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Select Provider</label>
+        <div class="network-grid">
+          <button class="network-btn active" onclick="selectNetwork(this, 'DSTV')"><span>DSTV</span></button>
+          <button class="network-btn" onclick="selectNetwork(this, 'GOtv')"><span>GOtv</span></button>
+          <button class="network-btn" onclick="selectNetwork(this, 'StarTimes')"><span>StarTimes</span></button>
+        </div>
+        <label class="form-label">Smart Card / IUC Number</label>
+        <input type="text" id="cableCard" class="form-input" placeholder="Enter Smart Card Number"/>
+        <label class="form-label">Subscription Plan</label>
+        <select class="form-input" id="cablePlan">
+          <option value="">-- Select Plan --</option>
+          <option value="padi-1800">Padi - ₦1,800/month</option>
+          <option value="confam-4000">Confam - ₦4,000/month</option>
+          <option value="yanga-2400">Yanga - ₦2,400/month</option>
+          <option value="premium-24500">Premium - ₦24,500/month</option>
+          <option value="compact-12500">Compact - ₦12,500/month</option>
+        </select>
+        <button class="submit-btn" onclick="purchaseCable()">
+          <i class="fa fa-bolt"></i> Subscribe
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELECTRICITY MODAL -->
+  <div class="modal-overlay" id="electricityModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-bolt"></i> Electricity Bill</h3>
+        <button class="close-btn" onclick="closeModal('electricityModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Select Disco</label>
+        <select class="form-input" id="discoSelect">
+          <option value="">-- Select Disco --</option>
+          <option>EKEDC (Eko)</option>
+          <option>IKEDC (Ikeja)</option>
+          <option>AEDC (Abuja)</option>
+          <option>PHEDC (Port Harcourt)</option>
+          <option>KAEDCO (Kaduna)</option>
+          <option>KEDCO (Kano)</option>
+        </select>
+        <label class="form-label">Meter Number</label>
+        <input type="text" id="meterNum" class="form-input" placeholder="Enter Meter Number"/>
+        <label class="form-label">Meter Type</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" onclick="selectToggle(this)">Prepaid</button>
+          <button class="toggle-btn" onclick="selectToggle(this)">Postpaid</button>
+        </div>
+        <label class="form-label">Amount (₦)</label>
+        <div class="amount-input-wrap">
+          <span class="naira-sign">₦</span>
+          <input type="number" id="electricAmount" class="form-input padded" placeholder="1000" min="500"/>
+        </div>
+        <button class="submit-btn" onclick="purchaseElectricity()">
+          <i class="fa fa-bolt"></i> Pay Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSFER MODAL -->
+  <div class="modal-overlay" id="transferModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-paper-plane"></i> Transfer Funds</h3>
+        <button class="close-btn" onclick="closeModal('transferModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Recipient Phone / Account</label>
+        <input type="text" id="transferRecipient" class="form-input" placeholder="Phone or account number"/>
+        <label class="form-label">Amount (₦)</label>
+        <div class="amount-input-wrap">
+          <span class="naira-sign">₦</span>
+          <input type="number" id="transferAmount" class="form-input padded" placeholder="0.00" min="50"/>
+        </div>
+        <label class="form-label">Note (Optional)</label>
+        <input type="text" id="transferNote" class="form-input" placeholder="Add a note..."/>
+        <button class="submit-btn" onclick="transferFunds()">
+          <i class="fa fa-paper-plane"></i> Send Money
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOUCHER MODAL -->
+  <div class="modal-overlay" id="voucherModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-ticket"></i> Redeem Voucher</h3>
+        <button class="close-btn" onclick="closeModal('voucherModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Enter Voucher Code</label>
+        <input type="text" id="voucherCode" class="form-input" placeholder="XXXX-XXXX-XXXX" style="text-transform:uppercase;letter-spacing:2px"/>
+        <button class="submit-btn" onclick="redeemVoucher()">
+          <i class="fa fa-check-circle"></i> Redeem
+        </button>
+        <p style="text-align:center;color:#888;font-size:0.85rem;margin-top:12px">Vouchers are valid for 30 days after activation</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY MODAL -->
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal modal-tall">
+      <div class="modal-header">
+        <h3><i class="fa fa-clock-rotate-left"></i> Transaction History</h3>
+        <button class="close-btn" onclick="closeModal('historyModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="historyBody">
+        <div class="empty-state">
+          <i class="fa fa-receipt"></i>
+          <p>No transactions yet</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-user-circle"></i> My Profile</h3>
+        <button class="close-btn" onclick="closeModal('profileModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-avatar">SK</div>
+        <div class="profile-name">Sani Kamal</div>
+        <div class="profile-phone">09133759969</div>
+        <div class="profile-stats">
+          <div class="stat-box">
+            <span class="stat-val" id="statTxn">0</span>
+            <span class="stat-label">Transactions</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statSpent">₦0</span>
+            <span class="stat-label">Total Spent</span>
+          </div>
+        </div>
+        <div class="profile-menu">
+          <button class="profile-item"><i class="fa fa-shield-halved"></i> Security Settings</button>
+          <button class="profile-item"><i class="fa fa-bell"></i> Notifications</button>
+          <button class="profile-item"><i class="fa fa-headset"></i> Support</button>
+          <button class="profile-item" onclick="shareApp()"><i class="fa fa-share-nodes"></i> Share App</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION MODAL -->
+  <div class="modal-overlay" id="notifModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-bell"></i> Notifications</h3>
+        <button class="close-btn" onclick="closeModal('notifModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="notif-item unread">
+          <div class="notif-icon blue"><i class="fa fa-wifi"></i></div>
+          <div>
+            <p class="notif-title">Welcome to Kamal Data App!</p>
+            <p class="notif-sub">Fund your wallet and start buying data & airtime instantly.</p>
+            <p class="notif-time">Just now</p>
+          </div>
+        </div>
+        <div class="notif-item unread">
+          <div class="notif-icon orange"><i class="fa fa-tag"></i></div>
+          <div>
+            <p class="notif-title">Special Offer: 5GB for ₦1,000</p>
+            <p class="notif-sub">MTN special deal — limited time only!</p>
+            <p class="notif-time">2 mins ago</p>
+          </div>
+        </div>
+        <div class="notif-item unread">
+          <div class="notif-icon green"><i class="fa fa-ticket"></i></div>
+          <div>
+            <p class="notif-title">Referral Bonus Available</p>
+            <p class="notif-sub">Share your referral code and earn ₦200 per friend!</p>
+            <p class="notif-time">5 mins ago</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS TOAST -->
+  <div class="toast" id="toast">
+    <i class="fa fa-circle-check"></i>
+    <span id="toastMsg">Success!</span>
+  </div>
+
+  <!-- PIN MODAL -->
+  <div class="modal-overlay" id="pinModal">
+    <div class="modal pin-modal">
+      <div class="modal-header">
+        <h3><i class="fa fa-lock"></i> Enter PIN</h3>
+        <button class="close-btn" onclick="closeModal('pinModal')"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="pin-desc">Enter your 4-digit transaction PIN to confirm</p>
+        <div class="pin-dots">
+          <span class="pin-dot" id="pd1"></span>
+          <span class="pin-dot" id="pd2"></span>
+          <span class="pin-dot" id="pd3"></span>
+          <span class="pin-dot" id="pd4"></span>
+        </div>
+        <div class="pin-pad">
+          <button onclick="pinInput(1)">1</button>
+          <button onclick="pinInput(2)">2</button>
+          <button onclick="pinInput(3)">3</button>
+          <button onclick="pinInput(4)">4</button>
+          <button onclick="pinInput(5)">5</button>
+          <button onclick="pinInput(6)">6</button>
+          <button onclick="pinInput(7)">7</button>
+          <button onclick="pinInput(8)">8</button>
+          <button onclick="pinInput(9)">9</button>
+          <button onclick="pinClear()" class="pin-del">⌫</button>
+          <button onclick="pinInput(0)">0</button>
+          <button onclick="pinSubmit()" class="pin-ok">✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
